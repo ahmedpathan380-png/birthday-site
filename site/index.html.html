@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday 🎉</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-start: #0f2027;
+      --bg-mid: #203a43;
+      --bg-end: #2c5364;
+      --accent-1: #00f2fe;
+      --accent-2: #4facfe;
+      --text-main: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, var(--bg-start), var(--bg-mid), var(--bg-end));
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    main {
+      max-width: 720px;
+      padding: 36px 28px;
+      text-align: center;
+      animation: fadeIn 1.5s ease;
+    }
+
+    /* PHOTO */
+    .photo-wrapper {
+      width: 260px;
+      height: 260px;
+      margin: 0 auto 22px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 4px solid var(--accent-2);
+      box-shadow: 0 0 35px rgba(79, 172, 254, 0.6);
+    }
+
+    .photo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.6rem);
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 18px;
+    }
+
+    .message {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      opacity: 0;
+      animation: slideUp 1.2s ease forwards;
+      animation-delay: 1s;
+    }
+
+    .cta {
+      margin-top: 30px;
+    }
+
+    button {
+      padding: 14px 32px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent-1));
+      color: #000;
+      box-shadow: 0 12px 30px rgba(79, 172, 254, 0.4);
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    .signature {
+      margin-top: 26px;
+      font-size: 0.95rem;
+      opacity: 0.9;
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(25px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 8px;
+      height: 8px;
+      background: var(--accent-2);
+      animation: fall linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<main>
+
+  <div class="photo-wrapper">
+    <img src="brother.jpg" alt="Brother Photo">
+  </div>
+
+  <h1>Happy Birthday, MY BROTHER AHMAD 💙</h1>
+
+  <p class="message">
+    Another year stronger. Another year wiser.<br><br>
+    I hope this year brings you wins, peace, and moments you’ll be proud of.
+    Stay solid, stay real — the best is still ahead.<br><br>
+    May Allah grant you happiness, success, and blessings beyond what you ever imagined.
+  </p>
+
+  <div class="cta">
+    <button onclick="surprise()">Tap here 🎉</button>
+  </div>
+
+  <p class="signature" id="signature">
+    Not everyone gets a brother by blood — some earn it by loyalty.<br>
+    Proud to call you mine 🤜🤛
+  </p>
+
+</main>
+
+<script>
+  function surprise() {
+    document.getElementById('signature').style.display = 'block';
+
+    for (let i = 0; i < 60; i++) {
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti';
+      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+      confetti.style.opacity = Math.random();
+      document.body.appendChild(confetti);
+
+      setTimeout(() => confetti.remove(), 4000);
+    }
+  }
+</script>
+
+</body>
+</html>
